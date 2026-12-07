@@ -1,0 +1,440 @@
+/* Site Security Report: admin screen */
+
+.tssr {
+	--sn-ink: #10243a;
+	--sn-line: #dcdfe4;
+	--sn-muted: #50575e;
+	--sn-soft: #f6f7f9;
+	--sn-critical: #8a1f2b;
+	--sn-high: #c2410c;
+	--sn-medium: #a16207;
+	--sn-low: #52606d;
+	--sn-ok: #1f7a4d;
+	max-width: 1100px;
+}
+
+/* Header */
+
+.tssr-hero {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px 32px;
+	margin: 16px 0 0;
+	padding: 24px 28px;
+	border-radius: 8px;
+	background: var(--sn-ink);
+	color: #fff;
+}
+
+.tssr-hero__id {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	flex: 1 1 420px;
+}
+
+.tssr-hero__mark {
+	flex: none;
+	width: 44px;
+	height: 44px;
+}
+
+.tssr .tssr-hero h1 {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.tssr-hero__brand {
+	margin-left: 6px;
+	color: #b9c6d4;
+	font-size: 13px;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.tssr-hero__about {
+	max-width: 62ch;
+	margin: 8px 0 0;
+	color: #d5dde6;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.tssr-lang {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tssr-lang label {
+	color: #d5dde6;
+	font-size: 13px;
+}
+
+/* Tabs */
+
+.tssr .tssr-tabs {
+	margin: 20px 0 0;
+	padding-top: 0;
+}
+
+.tssr-intro {
+	max-width: 70ch;
+	margin: 20px 0 12px;
+	color: var(--sn-muted);
+	font-size: 14px;
+}
+
+/* Verdict panel */
+
+.tssr-status {
+	margin: 20px 0 28px;
+	padding: 24px 28px;
+	border: 1px solid var(--sn-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.tssr-status__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 32px;
+}
+
+.tssr .tssr-status__verdict {
+	margin: 0 0 6px;
+	padding: 0;
+	color: var(--sn-ink);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.tssr-status__meta {
+	margin: 0;
+	color: var(--sn-muted);
+	font-size: 14px;
+}
+
+.tssr-status__side {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.tssr-score {
+	text-align: right;
+	line-height: 1.1;
+}
+
+.tssr-score__value {
+	color: var(--sn-ink);
+	font-size: 34px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.tssr-score__of {
+	color: var(--sn-muted);
+	font-size: 14px;
+}
+
+.tssr-score__label {
+	display: block;
+	margin-top: 4px;
+	color: var(--sn-muted);
+	font-size: 12px;
+}
+
+.tssr-bar {
+	display: flex;
+	gap: 2px;
+	height: 10px;
+	margin: 24px 0 14px;
+	overflow: hidden;
+	border-radius: 5px;
+}
+
+.tssr-bar span {
+	display: block;
+	min-width: 8px;
+}
+
+.tssr-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--sn-muted);
+	font-size: 13px;
+}
+
+.tssr-legend li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.tssr-legend b {
+	color: var(--sn-ink);
+	font-size: 15px;
+}
+
+.tssr-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+}
+
+.tssr .is-critical { --sn-tone: var(--sn-critical); }
+.tssr .is-high { --sn-tone: var(--sn-high); }
+.tssr .is-medium { --sn-tone: var(--sn-medium); }
+.tssr .is-low { --sn-tone: var(--sn-low); }
+.tssr .is-ok { --sn-tone: var(--sn-ok); }
+
+.tssr-bar span,
+.tssr-dot,
+.tssr-sev {
+	background: var(--sn-tone);
+}
+
+/* Issues */
+
+.tssr .tssr-heading {
+	margin: 0 0 12px;
+	color: var(--sn-ink);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.tssr-issues {
+	overflow: hidden;
+	border: 1px solid var(--sn-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.tssr-issue {
+	border-top: 1px solid var(--sn-line);
+	border-left: 4px solid var(--sn-tone);
+}
+
+.tssr-issue:first-child {
+	border-top: 0;
+}
+
+.tssr-issue summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 20px;
+	color: var(--sn-ink);
+	font-size: 15px;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+
+.tssr-issue summary::-webkit-details-marker {
+	display: none;
+}
+
+.tssr-issue summary::after {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-left: auto;
+	border-right: 2px solid var(--sn-muted);
+	border-bottom: 2px solid var(--sn-muted);
+	content: "";
+	transform: rotate(45deg);
+}
+
+.tssr-issue[open] summary::after {
+	transform: rotate(-135deg);
+}
+
+.tssr-issue summary:hover {
+	background: var(--sn-soft);
+}
+
+.tssr-issue summary:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: -2px;
+}
+
+.tssr-sev {
+	flex: none;
+	min-width: 62px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.tssr-issue__body {
+	max-width: 78ch;
+	padding: 2px 20px 18px;
+}
+
+.tssr-issue__body p {
+	margin: 0 0 10px;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.tssr-issue__items {
+	margin: 0 0 12px;
+	padding: 10px 14px;
+	border-radius: 6px;
+	background: var(--sn-soft);
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12.5px;
+	list-style: none;
+}
+
+.tssr-issue__items li {
+	margin: 0;
+	padding: 3px 0;
+	word-break: break-word;
+}
+
+.tssr-fix {
+	padding: 12px 14px;
+	border-radius: 6px;
+	background: #eef4fa;
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.tssr-fix strong {
+	display: block;
+	margin-bottom: 2px;
+	color: var(--sn-ink);
+}
+
+.tssr-issue__body form {
+	margin-top: 12px;
+}
+
+.tssr-empty {
+	margin: 0;
+	padding: 28px;
+	color: var(--sn-ok);
+	font-size: 15px;
+	font-weight: 600;
+	text-align: center;
+}
+
+/* Activity and footer */
+
+.tssr-table {
+	border-radius: 8px;
+}
+
+.tssr-footer {
+	margin: 28px 0 0;
+	color: var(--sn-muted);
+	font-size: 13px;
+}
+
+@media (max-width: 782px) {
+	.tssr-hero,
+	.tssr-status {
+		padding: 20px;
+	}
+
+	.tssr-status__side {
+		width: 100%;
+		justify-content: space-between;
+	}
+
+	.tssr-score {
+		text-align: left;
+	}
+
+	.tssr-issue summary {
+		align-items: flex-start;
+	}
+}
+
+/* Confirmation of an issue, and the list of confirmed issues */
+
+.tssr-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.tssr-actions form,
+.tssr-issue__body .tssr-actions form {
+	margin: 0;
+}
+
+.tssr-confirmed {
+	margin-top: 16px;
+	border: 1px solid var(--sn-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.tssr-confirmed summary {
+	padding: 12px 20px;
+	color: var(--sn-ink);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tssr-confirmed summary:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: -2px;
+}
+
+.tssr-confirmed__note {
+	max-width: 78ch;
+	margin: 0;
+	padding: 0 20px 12px;
+	color: var(--sn-muted);
+	font-size: 13px;
+}
+
+.tssr-confirmed__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 20px;
+	border-top: 1px solid var(--sn-line);
+}
+
+.tssr-confirmed__item > div {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.tssr-confirmed__item .tssr-issue__items {
+	margin: 8px 0 0;
+}
+
+.tssr-confirmed__sev {
+	margin-left: 8px;
+	color: var(--sn-muted);
+	font-size: 12px;
+}
